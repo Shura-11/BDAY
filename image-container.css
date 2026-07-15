@@ -1,0 +1,8 @@
+.image-container{display:flex;align-items:center;justify-content:center;max-width:820px;margin:0 auto;gap:18px;padding:28px 6vw;}
+.image-container .card{width:100%;border:1px solid rgba(233,199,101,.25);background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));border-radius:26px;backdrop-filter:blur(18px);padding:22px;}
+.image-container .card label{display:block;font-family:var(--sans);letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;color:var(--gold);margin-bottom:14px;}
+.image-container .card input[type="file"]{width:100%;color:var(--ink);}
+.image-container .preview{margin-top:16px;display:none;align-items:center;justify-content:center;}
+.image-container .preview img{max-height:420px;width:auto;border-radius:16px;box-shadow:0 18px 60px -30px rgba(0,0,0,.7);}
+.image-container .hint{margin-top:10px;color:var(--ink-dim);font-size:.9rem;line-height:1.6;}
+

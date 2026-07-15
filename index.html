@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Best Friend</title>
+
+    <!--
+  HOW TO PERSONALIZE THIS PAGE
+  ============================
+  1. PHOTO: search "REPLACE: hero photo" below and swap the placeholder
+     medallion <div class="frame-placeholder"> for an <img> tag pointing
+     to your friend's photo.
+  2. GALLERY: search "REPLACE: gallery" — each .g-card has a data-caption
+     and a placeholder gradient. Swap the background gradient div for an
+     <img src="your-photo.jpg"> and update the caption text.
+  3. MUSIC: this page generates a soft ambient tone with the Web Audio
+     API so it works with zero external files. If you have an actual
+     mp3 of your friend's favorite song, search "REPLACE: music" and
+     point the <audio> tag at it instead.
+-->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stars-canvas"></canvas>
+    <div class="grain"></div>
+    <div id="fireflies"></div>
+    <div id="floaters"></div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-kicker">A Milestone Worth Celebrating</div>
+
+      <div class="medallion" id="parallax-medallion">
+        <div class="frame-ring">
+          <img src="JP.png" alt="John Paul" />
+        </div>
+      </div>
+      <h1 class="headline">Happy Birthday,<br />Engr. John Paul</h1>
+      <p class="subhead">
+        Another year older, another year stronger. Thank you for being an
+        amazing friend.
+      </p>
+
+      <div class="scroll-cue"><span class="stick"></span>Scroll</div>
+    </section>
+
+    <!-- ================= CAKE ================= -->
+    <section id="cake">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content: center">The Ritual</div>
+        <h2 class="title">Make it <em>Official</em></h2>
+      </div>
+
+      <div class="cake-wrap reveal">
+        <div class="cake-stage" id="cakeStage">
+          <div class="cake-glow"></div>
+          <svg class="cake" viewBox="0 0 300 300">
+            <defs>
+              <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#16223d" />
+                <stop offset="100%" stop-color="#0b1220" />
+              </linearGradient>
+              <linearGradient id="tier2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1c2a4a" />
+                <stop offset="100%" stop-color="#101a30" />
+              </linearGradient>
+              <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f3f6fc" />
+                <stop offset="100%" stop-color="#d9e0ee" />
+              </linearGradient>
+            </defs>
+
+            <!-- plate -->
+            <ellipse
+              cx="150"
+              cy="252"
+              rx="118"
+              ry="14"
+              fill="#000"
+              opacity=".35"
+            />
+            <ellipse
+              cx="150"
+              cy="246"
+              rx="112"
+              ry="11"
+              fill="#e9c765"
+              opacity=".5"
+            />
+
+            <!-- base tier -->
+            <rect
+              x="55"
+              y="170"
+              width="190"
+              height="78"
+              rx="10"
+              fill="url(#tier1)"
+              stroke="#e9c76555"
+            />
+            <path
+              d="M55 178 Q150 195 245 178"
+              stroke="#e9c765"
+              stroke-width="2"
+              fill="none"
+              opacity=".5"
+            />
+
+            <!-- top tier -->
+            <rect
+              x="90"
+              y="112"
+              width="120"
+              height="66"
+              rx="9"
+              fill="url(#tier2)"
+              stroke="#e9c76555"
+            />
+            <path
+              d="M90 120 Q150 133 210 120"
+              stroke="#e9c765"
+              stroke-width="2"
+              fill="none"
+              opacity=".5"
+            />
+
+            <!-- icing drip -->
+            <path
+              d="M90 112 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 v-14 h-108z"
+              fill="url(#icing)"
+            />
+
+            <!-- candles -->
+            <g id="candles">
+              <g transform="translate(115,60)">
+                <rect
+                  x="-3"
+                  y="0"
+                  width="6"
+                  height="46"
+                  rx="2"
+                  fill="#3b82f6"
+                />
+                <g class="flame">
+                  <ellipse cx="0" cy="-10" rx="5" ry="11" fill="#ffd700" />
+                  <ellipse cx="0" cy="-8" rx="2.4" ry="6" fill="#fff3c4" />
+                </g>
+                <g class="smoke">
+                  <rect
+                    x="-1"
+                    y="-18"
+                    width="2"
+                    height="14"
+                    fill="#9fb0c3"
+                    opacity=".5"
+                  />
+                </g>
+              </g>
+              <g transform="translate(150,50)">
+                <rect
+                  x="-3"
+                  y="0"
+                  width="6"
+                  height="56"
+                  rx="2"
+                  fill="#ffd700"
+                />
+                <g class="flame">
+                  <ellipse cx="0" cy="-10" rx="5" ry="11" fill="#ffd700" />
+                  <ellipse cx="0" cy="-8" rx="2.4" ry="6" fill="#fff3c4" />
+                </g>
+                <g class="smoke">
+                  <rect
+                    x="-1"
+                    y="-18"
+                    width="2"
+                    height="14"
+                    fill="#9fb0c3"
+                    opacity=".5"
+                  />
+                </g>
+              </g>
+              <g transform="translate(185,60)">
+                <rect
+                  x="-3"
+                  y="0"
+                  width="6"
+                  height="46"
+                  rx="2"
+                  fill="#3b82f6"
+                />
+                <g class="flame">
+                  <ellipse cx="0" cy="-10" rx="5" ry="11" fill="#ffd700" />
+                  <ellipse cx="0" cy="-8" rx="2.4" ry="6" fill="#fff3c4" />
+                </g>
+                <g class="smoke">
+                  <rect
+                    x="-1"
+                    y="-18"
+                    width="2"
+                    height="14"
+                    fill="#9fb0c3"
+                    opacity=".5"
+                  />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <button class="blow-btn" id="blowBtn">Blow the Candles</button>
+        <p class="wish-text" id="wishText">Make a Wish! ✨</p>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content: center">The Archive</div>
+        <h2 class="title">Our Best <em>Memories</em> Together</h2>
+      </div>
+      <div class="gallery-grid reveal" id="galleryGrid"></div>
+    </section>
+
+    <!-- ================= TIMELINE ================= -->
+
+    <section id="timeline">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content: center">The Record</div>
+        <h2 class="title">A Friendship, <em>Timestamped</em></h2>
+      </div>
+
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- ================= MESSAGE ================= -->
+    <section id="message">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content: center">In Writing</div>
+        <h2 class="title">One Thing I <em>Never</em> Say Enough</h2>
+      </div>
+
+      <div class="msg-wrap reveal">
+        <div class="glass">
+          <p class="type-target" id="typeTarget">
+            <span class="cursor"></span>
+          </p>
+          <p class="signoff">— Your Best Friend</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with <span class="heart">&#9829;</span> by Your Best Friend
+      &nbsp;·&nbsp; <span class="yr" id="year"></span>
+    </footer>
+
+    <!-- music player -->
+    <div class="player paused" id="player">
+      <button id="playBtn" aria-label="Play music">
+        <svg
+          id="playIcon"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="currentColor"
+        >
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+      <div class="eq"><span></span><span></span><span></span></div>
+      <span class="label">Soft Instrumental</span>
+    </div>
+
+    <!-- Sound track (local file) -->
+    <audio id="bgAudio" loop preload="auto" src="bday.mp3"></audio>
+
+    <!-- lightbox -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-inner" id="lightboxInner">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+          &#10005;
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
